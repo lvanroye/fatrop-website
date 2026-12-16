@@ -84,8 +84,8 @@ The links are modelled as capsules with radius :math:`r_i`, and :math:`\mathbf{T
 
 .. _app-retarget-dance:
 
-Motion retargeting
-------------------
+Collision-free motion retargeting
+---------------------------------
 
 .. raw:: html
 
