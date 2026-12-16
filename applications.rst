@@ -27,7 +27,7 @@ The cost tracks a constant forward speed and an upright posture, and penalizes t
    & \mathbf{q}_\text{min} \leq \mathbf{q}_k \leq \mathbf{q}_\text{max}
    \end{aligned}
 
-Here :math:`\phi_c` is the height of contact point :math:`c`, :math:`\boldsymbol{\lambda}_c` the contact force and :math:`\mathcal{F}` the friction cone.
+Here :math:`\phi_c` is the height of contact point :math:`c`, :math:`\boldsymbol{\lambda}_c` the contact force and :math:`\mathcal{F}` the pyramidal approximation of the friction cone.
 
 .. [#ci] \M. Posa, C. Cantu and R. Tedrake, `A direct method for trajectory optimization of rigid bodies through contact <https://doi.org/10.1177/0278364913506757>`_, The International Journal of Robotics Research, 2014.
 
