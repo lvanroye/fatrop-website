@@ -1,8 +1,10 @@
 Fatrop
 ======
 
-Fatrop is an efficient, structure-exploiting solver for constrained nonlinear optimization in robotics that achieves high numerical robustness.
-It solves problems ranging from easy ones, in less than a millisecond, to hard, very nonlinear ones with thousands of variables.
+Fatrop is a nonlinear optimization solver that exploits problem structure.
+It builds on the `Ipopt <https://coin-or.github.io/Ipopt/>`_ algorithm and uses `BLASFEO <https://github.com/giaf/blasfeo>`_ for fast linear algebra.
+It handles equality and inequality constraints directly, without penalty methods, supports exact Hessians, and can start from any (potentially infeasible) initial guess.
+Fatrop also supports optimization on Lie groups such as :math:`SO(3)` and :math:`SE(3)`.
 
 .. raw:: html
 
@@ -19,15 +21,10 @@ It solves problems ranging from easy ones, in less than a millisecond, to hard, 
 
 The optimization problems behind these examples are described on the :doc:`applications <applications>` page.
 
-Fatrop is a structure-exploiting nonlinear optimization solver based on the algorithm of `Ipopt <https://coin-or.github.io/Ipopt/>`_, with fast linear algebra from `BLASFEO <https://github.com/giaf/blasfeo>`_.
-It handles equality and inequality constraints without penalty methods, can use exact Hessians, and can start from any initial guess, also an infeasible one.
-Variables can live on Lie groups such as :math:`SO(3)` and :math:`SE(3)`.
+Fatrop supports three classes of problems, each with its own linear solver: optimal control problems, graph-structured problems, and small dense problems.
 
-It supports optimal control problems, graph problems such as SLAM, and small dense problems such as inverse kinematics, each with its own linear solver.
-The one for optimal control is a `generalized Riccati recursion <https://onlinelibrary.wiley.com/doi/full/10.1002/oca.3064>`_.
-
-The code is on `GitHub <https://github.com/meco-group/fatrop>`_.
-Most of it has a BSD-2-Clause license, except for some files derived from Ipopt, which have an EPL-2.0 license.
+The source code is available on `GitHub <https://github.com/meco-group/fatrop>`_.
+Most of it is licensed under BSD-2-Clause; a few files derived from Ipopt are licensed under EPL-2.0.
 
 .. toctree::
    :maxdepth: 2
