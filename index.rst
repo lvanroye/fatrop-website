@@ -50,6 +50,7 @@ If you use Fatrop in your research, please cite the `Fatrop paper <https://arxiv
    :caption: Contents:
    :hidden:
 
+   Home <self>
    applications
    installation
    getting_started
