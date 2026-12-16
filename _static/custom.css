@@ -29,3 +29,22 @@
 .wy-nav-content {
     background: #fff;
 }
+
+/* footnotes: full text width, small font */
+html.writer-html5 .rst-content aside.footnote-list aside.footnote {
+    display: flex;
+    gap: 0.5em;
+    padding: 0;
+    font-size: 75%;
+    line-height: 1.4;
+}
+
+html.writer-html5 .rst-content aside.footnote-list aside.footnote p {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+html.writer-html5 .rst-content aside.footnote-list aside.footnote span.label {
+    line-height: inherit;
+}
