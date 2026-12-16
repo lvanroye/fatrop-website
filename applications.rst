@@ -16,7 +16,10 @@ Contact-implicit humanoid walking
 
 A Unitree H2 humanoid walks 2 m forward. The solver decides when and where the feet touch the ground\ [#ci]_. The contact forces are shown in red. The initial guess is the robot standing still at the start, with a little noise on the joint angles. The problem is solved three times, each time with a stricter contact condition and starting from the previous solution.
 
-The cost tracks a constant forward speed and an upright posture, and penalizes the torques. The constraints are the whole-body dynamics, friction, joint limits, and contact forces only at feet that touch the ground, without sliding.
+In the reference :math:`\mathbf{q}^\text{ref}`, the pelvis moves forward at constant speed and the joints stay in the standing pose.
+It contains no steps: the walking motion emerges entirely from the optimization.
+The cost also penalizes the torques.
+The constraints are the whole-body dynamics, friction, joint limits, and contact forces only at feet that touch the ground, without sliding.
 
 .. math::
 
@@ -27,7 +30,7 @@ The cost tracks a constant forward speed and an upright posture, and penalizes t
    & \mathbf{q}_\text{min} \leq \mathbf{q}_k \leq \mathbf{q}_\text{max}
    \end{aligned}
 
-Here :math:`\phi_c` is the height of contact point :math:`c`, :math:`\boldsymbol{\lambda}_c` the contact force and :math:`\mathcal{F}` the pyramidal approximation of the friction cone.
+Here :math:`\mathbf{q}` contains the pelvis pose and the joint angles, :math:`\phi_c` is the height of contact point :math:`c`, :math:`\boldsymbol{\lambda}_c` the contact force and :math:`\mathcal{F}` the pyramidal approximation of the friction cone.
 
 .. [#ci] \M. Posa, C. Cantu and R. Tedrake, `A direct method for trajectory optimization of rigid bodies through contact <https://doi.org/10.1177/0278364913506757>`_, The International Journal of Robotics Research, 2014.
 
