@@ -29,6 +29,22 @@ The one for optimal control is a `generalized Riccati recursion <https://onlinel
 The code is on `GitHub <https://github.com/meco-group/fatrop>`_.
 Most of it has a BSD-2-Clause license, except for some files derived from Ipopt, which have an EPL-2.0 license.
 
+Citing
+------
+
+If you use Fatrop in your research, please cite the `Fatrop paper <https://arxiv.org/abs/2303.16746>`_:
+
+.. code-block:: bibtex
+
+   @inproceedings{vanroye2023fatrop,
+     title={Fatrop: A fast constrained optimal control problem solver for robot trajectory optimization and control},
+     author={Vanroye, Lander and Sathya, Ajay and De Schutter, Joris and Decr{\'e}, Wilm},
+     booktitle={2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+     pages={10036--10043},
+     year={2023},
+     organization={IEEE}
+   }
+
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
