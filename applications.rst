@@ -202,7 +202,7 @@ Robust SLAM with wrong loop closures
      <source src="_static/applications/slam_robust.mp4" type="video/mp4">
    </video>
 
-Some loop closures are wrong (red), and least squares alone would then give a useless map. Each loop closure gets a switch :math:`s_{ij}`, optimized together with the poses, that can turn it off. The initial guess is the one that comes with the dataset, with all loop closures turned on.
+Some loop closures are wrong (red), and least squares alone would then give a useless map. Each loop closure gets a switch :math:`s_{ij}`, optimized together with the poses, that can turn it off [#sc]_. The initial guess is the one that comes with the dataset, with all loop closures turned on.
 
 Turning off a loop closure is penalized, and the switches are bounded between 0 and 1.
 
@@ -214,3 +214,5 @@ Turning off a loop closure is penalized, and the switches are bounded between 0 
    \end{aligned}
 
 The switches make the problem much more challenging numerically. Fatrop deals with them well because it is an interior-point method, which handles the bounds on the switches directly.
+
+.. [#sc] N. Sünderhauf and P. Protzel, `Switchable constraints for robust pose graph SLAM <https://doi.org/10.1109/IROS.2012.6385590>`_, IROS 2012.
