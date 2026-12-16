@@ -122,7 +122,7 @@ Pallet picking with a forklift
 
 A rear-steered forklift picks up a pallet between two occupied bays, at the end of a narrow aisle. The initial guess is just the goal pose (dashed) at every time step.
 
-The maneuver time is minimized. The forklift avoids the racks and the other pallets, and drives straight into the pallet at the end.
+The maneuver time is minimized. The constraints are the kinematics of the vehicle, with a maximum steering angle of 50 degrees and limits on the steering rate, speed and acceleration. The forklift stays at least 5 cm away from the racks and the other pallets. At the end it has to line up with the pallet, drive straight into it and stop.
 
 .. math::
 
@@ -130,10 +130,10 @@ The maneuver time is minimized. The forklift avoids the racks and the other pall
    \min_{\mathbf{x}, \mathbf{u}, T} \quad & T + \text{small control penalty} \\
    \text{s.t.} \quad & \mathbf{x}_{k+1} = \mathbf{F}(\mathbf{x}_k, \mathbf{u}_k, T), \quad \mathbf{x}_0 = \mathbf{x}_\text{start}, \quad \mathbf{x}_K = \mathbf{x}_\text{pallet} \\
    & \text{dist}\big(\mathbf{c}_i(\mathbf{x}_k),\, \mathcal{O}_j\big) \geq r_i + d_\text{safe} \\
-   & \mathbf{x}_\text{min} \leq \mathbf{x}_k \leq \mathbf{x}_\text{max}, \quad \mathbf{u}_\text{min} \leq \mathbf{u}_k \leq \mathbf{u}_\text{max}
+   & |\delta_k| \leq 50^\circ, \quad v_\text{min} \leq v_k \leq v_\text{max}, \quad |\dot{\delta}_k| \leq \dot{\delta}_\text{max}, \quad |a_k| \leq a_\text{max}
    \end{aligned}
 
-The vehicle is covered by discs with centres :math:`\mathbf{c}_i` and radii :math:`r_i`. The obstacles are :math:`\mathcal{O}_j`.
+Here :math:`\delta` is the steering angle, :math:`v` the speed and :math:`a` the acceleration. The vehicle is covered by discs with centres :math:`\mathbf{c}_i` and radii :math:`r_i`, and the obstacles are :math:`\mathcal{O}_j`.
 
 .. _app-truck-trailer:
 
@@ -148,7 +148,7 @@ Reversing a truck with two trailers
 
 A truck with two trailers backs into a loading bay. It first has to pull forward to line up the trailers. The initial guess (dashed) is a straight line that ignores the vehicle kinematics.
 
-The maneuver time is minimized. The vehicle avoids the dock, the parked trailers and the fence, and the hitch angles are limited to avoid jackknifing.
+The maneuver time is minimized. The constraints are the kinematics of the truck and both trailers, with a maximum steering angle of 35 degrees and limits on the steering rate, speed and acceleration. The angle at each hitch is at most 60 degrees, to avoid jackknifing. The whole vehicle stays at least 10 cm away from the dock, the parked trailers and the fence, and has to stop straight in the bay.
 
 .. math::
 
@@ -157,10 +157,10 @@ The maneuver time is minimized. The vehicle avoids the dock, the parked trailers
    \text{s.t.} \quad & \mathbf{x}_{k+1} = \mathbf{F}(\mathbf{x}_k, \mathbf{u}_k, T), \quad \mathbf{x}_0 = \mathbf{x}_\text{start}, \quad \mathbf{x}_K = \mathbf{x}_\text{bay} \\
    & \text{dist}\big(\mathbf{c}_i(\mathbf{x}_k),\, \mathcal{O}_j\big) \geq r_i + d_\text{safe} \\
    & |\beta_{1,k}| \leq 60^\circ, \quad |\beta_{2,k}| \leq 60^\circ \\
-   & |\delta_k| \leq \delta_\text{max}, \quad |v_k| \leq v_\text{max}, \quad |\mathbf{u}_k| \leq \mathbf{u}_\text{max}
+   & |\delta_k| \leq 35^\circ, \quad v_\text{min} \leq v_k \leq v_\text{max}, \quad |\dot{\delta}_k| \leq \dot{\delta}_\text{max}, \quad |a_k| \leq a_\text{max}
    \end{aligned}
 
-Here :math:`\beta_1` and :math:`\beta_2` are the hitch angles, :math:`\delta` is the steering angle and :math:`v` the speed.
+Here :math:`\beta_1` and :math:`\beta_2` are the hitch angles. The other symbols are the same as for the forklift.
 
 .. _app-slam:
 
