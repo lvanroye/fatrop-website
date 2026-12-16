@@ -2,6 +2,8 @@
 
 Sources of the [Fatrop documentation](https://meco-group.github.io/fatrop/), built with Sphinx.
 
+Images and videos are stored with [Git LFS](https://git-lfs.com): install it before cloning.
+
 ## Build locally
 
 ```sh
