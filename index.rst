@@ -7,7 +7,7 @@ It solves problems ranging from easy ones, in less than a millisecond, to hard, 
 .. raw:: html
 
    <div class="app-grid">
-     <a href="applications.html#app-humanoid-walk"><video autoplay loop muted playsinline poster="_static/applications/humanoid_walk.jpg"><source src="_static/applications/humanoid_walk.mp4" type="video/mp4"></video><span>Humanoid walking</span></a>
+     <a href="applications.html#app-humanoid-walk"><video autoplay loop muted playsinline poster="_static/applications/humanoid_walk.jpg"><source src="_static/applications/humanoid_walk.mp4" type="video/mp4"></video><span>Contact-implicit humanoid walking</span></a>
      <a href="applications.html#app-quadrotor"><video autoplay loop muted playsinline poster="_static/applications/quadrotor.jpg"><source src="_static/applications/quadrotor.mp4" type="video/mp4"></video><span>Quadrotor flight through obstacles</span></a>
      <a href="applications.html#app-arm"><video autoplay loop muted playsinline poster="_static/applications/arm.jpg"><source src="_static/applications/arm.mp4" type="video/mp4"></video><span>Collision-free motion of a robot arm</span></a>
      <a href="applications.html#app-retarget-dance"><video autoplay loop muted playsinline poster="_static/applications/retarget_dance.jpg"><source src="_static/applications/retarget_dance.mp4" type="video/mp4"></video><span>Motion retargeting</span></a>

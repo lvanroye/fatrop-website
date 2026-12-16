@@ -5,8 +5,8 @@ Robotics problems solved with Fatrop. The formulations are simplified.
 
 .. _app-humanoid-walk:
 
-Humanoid walking
-----------------
+Humanoid walking with contact-implicit trajectory optimization
+--------------------------------------------------------------
 
 .. raw:: html
 
