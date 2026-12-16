@@ -1,0 +1,31 @@
+.app-video {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 20px;
+}
+
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.app-grid a {
+    color: inherit;
+    font-size: 85%;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.app-grid video {
+    display: block;
+    width: 100%;
+    margin-bottom: 4px;
+}
+
+/* the theme is white only inside the text column */
+.wy-nav-content {
+    background: #fff;
+}
